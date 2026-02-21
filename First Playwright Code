@@ -1,0 +1,30 @@
+import {test, expect} from "@playwright/test";
+
+
+// syntax
+/*
+test("title",()=>{
+
+//step 1
+//step 2 
+//step 3
+
+
+
+})
+
+*/
+
+
+//fixture - global variable like page, browser.. and page is a subset of browser
+
+// in javascript and typescript some methods or function uses asynchronous nature of execution waits 
+
+test("verify page title",async ({page})=>{
+
+await page.goto("https://testautomationpractice.blogspot.com/");
+//let title:String = await page.title();
+console.log("Title:", await page.title());
+await expect(page).toHaveTitle("Automation Testing Practice");
+
+})
